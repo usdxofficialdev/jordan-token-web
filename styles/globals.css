@@ -20,11 +20,13 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-/* Scrollbar */
+/* Scrollbar Styling */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -32,12 +34,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(34, 211, 238, 0.5);
+  background: linear-gradient(to bottom, rgba(34, 211, 238, 0.6), rgba(139, 92, 246, 0.6));
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.8);
+  background: linear-gradient(to bottom, rgba(34, 211, 238, 0.9), rgba(139, 92, 246, 0.9));
 }
 
 /* Animations */
@@ -59,6 +61,17 @@ body {
   }
 }
 
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .glow-text {
   animation: glow 2s ease-in-out infinite;
 }
@@ -67,7 +80,21 @@ body {
   animation: float 3s ease-in-out infinite;
 }
 
-/* Web3Modal Styling */
+.slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+/* Smooth transitions */
+a, button, input, select {
+  transition: all 0.3s ease;
+}
+
+/* Input Styling */
+input:focus, select:focus {
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+}
+
+/* Web3Modal */
 w3m-button {
   width: 100%;
 }
@@ -77,14 +104,15 @@ w3m-modal {
   --w3m-accent-fill-color: #000;
 }
 
-/* Smooth transitions */
-a, button {
-  transition: all 0.3s ease;
+/* Selection */
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+  color: #06b6d4;
 }
 
-/* Glass morphism */
-.glass {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
 }
