@@ -137,15 +137,18 @@ const Home = () => {
               ['Trade', '#trade'],
               ['Tokenomics', '/tokenomics'],
               ['Governance', '/governance'],
-              ['Whitepaper', '/whitepaper']
+              ['Whitepaper', '/whitepaper'],
+              ['Staking & Rewards', 'https://dead-token-exchange.vercel.app']
             ].map(([name, link]) => (
-              <Link
+              <a
                 key={name}
                 href={link}
+                target={link.startsWith('http') ? '_blank' : undefined}
+                rel={link.startsWith('http') ? 'noopener noreferrer' : undefined}
                 className="text-gray-300 hover:text-cyan-300 transition font-bold text-sm hover:drop-shadow-lg"
               >
                 {name}
-              </Link>
+              </a>
             ))}
           </div>
 
@@ -335,16 +338,16 @@ const Home = () => {
             { title: 'Tokenomics', link: '/tokenomics', icon: '📊', desc: 'Distribution' },
             { title: 'Governance', link: '/governance', icon: '🗳️', desc: 'Vote' },
             { title: 'Whitepaper', link: '/whitepaper', icon: '📄', desc: 'Docs' },
-            { title: 'Community', link: '#', icon: '👥', desc: 'Join' }
+            { title: 'Network', link: 'https://dead-token-exchange.vercel.app', icon: '🌐', desc: 'Rewards' }
           ].map(({ title, link, icon, desc }) => (
-            <Link key={title} href={link}>
+            <a key={title} href={link} target={link.startsWith('http') ? '_blank' : undefined} rel={link.startsWith('http') ? 'noopener noreferrer' : undefined}>
               <div className="border border-cyan-500/30 rounded-xl md:rounded-[30px] bg-gradient-to-br from-black/60 to-violet-900/20 backdrop-blur-lg p-4 md:p-6 hover:border-cyan-300 transition group cursor-pointer shadow-lg hover:shadow-cyan-500/30 transform hover:scale-105">
                 <div className="text-3xl md:text-4xl mb-3 group-hover:scale-125 transition">{icon}</div>
                 <h3 className="text-base md:text-lg font-black tracking-wider text-cyan-300 mb-2 group-hover:text-cyan-200 transition">{title}</h3>
                 <p className="text-gray-400 mb-4 text-xs md:text-sm">{desc}</p>
                 <span className="text-violet-400 font-black text-sm group-hover:text-cyan-300 transition flex items-center gap-1">Explore <span>→</span></span>
               </div>
-            </Link>
+            </a>
           ))}
         </section>
       </main>
@@ -399,22 +402,22 @@ const Home = () => {
             <div>
               <h4 className="font-black mb-2 md:mb-4 text-cyan-300">Product</h4>
               <ul className="space-y-1 md:space-y-2 text-xs md:text-sm text-gray-400">
-                <li><Link href="#" className="hover:text-cyan-400 transition">Exchange</Link></li>
-                <li><Link href="/tokenomics" className="hover:text-cyan-400 transition">Tokenomics</Link></li>
+                <li><a href="#" className="hover:text-cyan-400 transition">Exchange</a></li>
+                <li><a href="/tokenomics" className="hover:text-cyan-400 transition">Tokenomics</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-black mb-2 md:mb-4 text-violet-300">Community</h4>
               <ul className="space-y-1 md:space-y-2 text-xs md:text-sm text-gray-400">
-                <li><Link href="#" className="hover:text-cyan-400 transition">Discord</Link></li>
-                <li><Link href="#" className="hover:text-cyan-400 transition">Twitter</Link></li>
+                <li><a href="#" className="hover:text-cyan-400 transition">Discord</a></li>
+                <li><a href="#" className="hover:text-cyan-400 transition">Twitter</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-black mb-2 md:mb-4 text-pink-300">Legal</h4>
+              <h4 className="font-black mb-2 md:mb-4 text-pink-300">Network</h4>
               <ul className="space-y-1 md:space-y-2 text-xs md:text-sm text-gray-400">
-                <li><Link href="/whitepaper" className="hover:text-cyan-400 transition">Whitepaper</Link></li>
-                <li><Link href="#" className="hover:text-cyan-400 transition">Privacy</Link></li>
+                <li><a href="/whitepaper" className="hover:text-cyan-400 transition">Whitepaper</a></li>
+                <li><a href="https://dead-token-exchange.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition">USDX Network</a></li>
               </ul>
             </div>
           </div>
